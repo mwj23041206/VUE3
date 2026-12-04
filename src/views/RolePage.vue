@@ -347,19 +347,25 @@ const activeRoleId = ref(1)
 const currentRole = computed(() => {
   return roleList.value.find(role => role.id === activeRoleId.value) || null
 })
-// 收藏状态管理 
-const likedRoles = ref({})
+// 收藏状态管理：从localStorage读取本地保存的收藏数据
+const initLiked = localStorage.getItem('likedRoles')
+const likedRoles = ref(initLiked ? JSON.parse(initLiked) : {})
+
 // 当前角色收藏状态
 const isLiked = computed(() => {
   return currentRole.value ? !!likedRoles.value[currentRole.value.id] : false
 })
-// 处理收藏切换
+
+// 处理收藏切换，操作完成立刻保存到localStorage
 const handleLike = () => {
   if (!currentRole.value) return
   const roleId = currentRole.value.id
   likedRoles.value[roleId] = !likedRoles.value[roleId]
+  // 将最新收藏状态写入浏览器本地存储
+  localStorage.setItem('likedRoles', JSON.stringify(likedRoles.value))
 }
-// 监听角色删除，同步清理收藏状态
+
+// 监听角色删除，同步清理收藏状态，清理后更新本地存储
 watch(roleList, (newList) => {
   const remainingIds = newList.map(role => role.id)
   Object.keys(likedRoles.value).forEach(id => {
@@ -367,7 +373,10 @@ watch(roleList, (newList) => {
       delete likedRoles.value[id]
     }
   })
+  // 删除无效收藏后同步更新localStorage
+  localStorage.setItem('likedRoles', JSON.stringify(likedRoles.value))
 }, { deep: true })
+
 
 // 评级显示（A=SSR，B=SR，C=R）
 const getRankText = (rank) => {
