@@ -21,6 +21,7 @@
   </div>
 </template>
 <script setup>
+// 修复github预览
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
