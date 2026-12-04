@@ -1,5 +1,57 @@
-# Vue 3 + Vite
+```bash
+# 《桃源深处有人家》游戏介绍网站
+## 项目介绍
+本项目是前端框架技术课程设计作品，基于 Vue3 + Vite 开发的国风游戏介绍单页网站。围绕游戏《桃源深处有人家》，实现登录鉴权、游戏介绍、角色图鉴、建筑图鉴、视频故事等页面交互，练习 Vue3 组合式 API、路由、组件化开发等前端基础能力。
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## 技术栈
+- 框架：Vue3（script setup 组合式API）
+- 构建工具：Vite
+- 路由：Vue Router4（嵌套路由、动态路由、路由守卫）
+- UI组件库：Element Plus
+- 核心API：ref、computed、watch
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## 项目功能
+1. **登录验证模块**
+指定账号密码登录校验，错误提示，路由守卫控制访问权限，未登录禁止访问内部页面。
+
+2. **游戏介绍主页**
+轮播图展示，内嵌游戏宣传片播放，展示游戏简介与游戏特色。
+
+3. **角色图鉴模块**
+侧边导航切换角色信息；支持角色收藏、新增、删除功能；主要角色展示服装SSR/SR/R评级；删除角色时自动清理对应的收藏状态。
+
+4. **建筑图鉴模块**
+动态路由实现建筑切换，展示建筑图片、等级、文案；展示相关联动建筑，根据建筑等级渲染对应样式。
+
+5. **视频故事模块**
+独立JS文件统一管理视频数据；视频列表展示，点击跳转详情页播放视频。
+
+## 项目目录
+src
+├─ assets        # 静态资源：角色、建筑图片、视频素材
+├─ components    # 公共组件
+├─ views         # 业务页面
+├─ router.js     # 路由配置、路由守卫
+├─ videoData.js  # 视频数据源
+├─ App.vue
+└─ main.js
+```
+## 本地运行
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务
+npm run dev
+
+# 项目打包
+npm run build
+```
+## 核心技术点
+1. Vue3组合式API：ref响应式数据、computed计算属性、watch深度监听
+2. Vue Router：嵌套路由、动态路由传参、路由守卫做登录权限拦截
+3. 组件化开发，公共组件与业务页面分离
+4. 业务数据抽离，统一管理模拟数据
+
+## 补充说明
+该项目为大学课程设计，课程期间未要求使用Git，求职阶段整理代码上传至GitHub，用作前端作品集。
